@@ -1,0 +1,4 @@
+# Publish only the application and generated monitoring report.
+*
+!/index.html
+!/resource-monitor.json
