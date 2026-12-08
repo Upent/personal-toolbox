@@ -1,0 +1,114 @@
+name: Resource source monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 23 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: resource-monitor
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Check public source links
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, re, hashlib, urllib.request, urllib.error, concurrent.futures
+          from pathlib import Path
+          from datetime import datetime, timezone
+          from urllib.parse import urlsplit
+          from html.parser import HTMLParser
+
+          path = Path("resource-monitor.json")
+          catalog = json.loads(re.search(r"const resourceDB=(\[.*?\]);", Path("index.html").read_text(), re.S).group(1))
+          old = json.loads(path.read_text()) if path.exists() else {"entries": {}, "history": []}
+          prior = old.get("entries", {})
+          now = datetime.now(timezone.utc).isoformat()
+          class VisibleText(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.parts = []
+                  self.skip = 0
+              def handle_starttag(self, tag, attrs):
+                  if tag in ("script", "style", "noscript"): self.skip += 1
+              def handle_endtag(self, tag):
+                  if tag in ("script", "style", "noscript"): self.skip = max(0, self.skip - 1)
+              def handle_data(self, data):
+                  if not self.skip and data.strip(): self.parts.append(data.strip())
+          # Only fixed public sources from the maintained catalog. Reject redirects to non-HTTPS.
+          allowed = {urlsplit(r["source"]).hostname for r in catalog}
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  u = urlsplit(newurl)
+                  if u.scheme != "https" or u.hostname not in allowed or u.username or u.password or u.port not in (None, 443):
+                      raise urllib.error.HTTPError(req.full_url, code, "redirect outside source host allowlist", headers, fp)
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+          opener = urllib.request.build_opener(SafeRedirect())
+          def check(r):
+              rid, url = r["id"], r["source"]
+              previous = prior.get(rid, {})
+              if previous.get("source") != url: previous = {}
+              entry = {"source": url, "checkedAt": now, "status": "unavailable",
+                       "http": None, "digest": previous.get("digest"),
+                       "review": bool(previous.get("review")), "changedAt": previous.get("changedAt")}
+              try:
+                  u = urlsplit(url)
+                  if u.scheme != "https" or u.hostname not in allowed or u.username or u.password or u.port not in (None, 443):
+                      raise ValueError("invalid source")
+                  req = urllib.request.Request(url, headers={"User-Agent": "PersonalToolbox-ResourceMonitor/1.0", "Accept": "text/html,text/plain,application/json"})
+                  with opener.open(req, timeout=12) as res:
+                      entry["http"] = res.status
+                      body = res.read(1000001)
+                      if len(body) > 1000000:
+                          entry["status"] = "too_large"
+                          return rid, entry
+                      content_type = res.headers.get_content_type()
+                      if content_type not in ("text/html", "text/plain", "application/json"):
+                          entry["status"] = "unsupported"
+                          return rid, entry
+                      raw = body.decode("utf-8", "replace")
+                      if content_type == "text/html":
+                          parser = VisibleText()
+                          parser.feed(raw)
+                          raw = " ".join(parser.parts)
+                      text = " ".join(raw.split())
+                      if not text:
+                          entry["status"] = "empty"
+                          return rid, entry
+                      digest = hashlib.sha256(text.encode()).hexdigest()
+                      last = previous.get("digest")
+                      entry["status"] = "baseline" if not last else ("changed" if last != digest else "unchanged")
+                      entry["digest"] = digest
+                      if last and last != digest:
+                          entry["review"] = True
+                          entry["changedAt"] = now
+              except urllib.error.HTTPError as e:
+                  entry["http"] = e.code
+              except Exception:
+                  pass
+              return rid, entry
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              entries = dict(pool.map(check, catalog))
+          history = old.get("history", [])[-29:]
+          history.append({"checkedAt": now, "total": len(entries),
+                          "changed": sum(e["status"] == "changed" for e in entries.values()),
+                          "unavailable": sum(e["status"] not in ("baseline","changed","unchanged") for e in entries.values())})
+          report = {"schema": 1, "checkedAt": now, "entries": entries, "history": history}
+          path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+          print(json.dumps(history[-1]))
+          PY
+      - name: Save report only
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- resource-monitor.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh resource source check report"
+          git push origin HEAD:main
