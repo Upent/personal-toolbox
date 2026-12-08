@@ -1,0 +1,19 @@
+name: Core regression checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - tests/regression.cjs
+      - .github/workflows/core-regression.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run dependency-free checks
+        run: node tests/regression.cjs
