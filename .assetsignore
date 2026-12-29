@@ -1,4 +1,12 @@
-# Publish only the application and generated monitoring report.
+# Publish only explicitly listed static application assets.
 *
 !/index.html
 !/resource-monitor.json
+!/pdf-workbench.html
+!/pdf/
+/pdf/*
+!/pdf/app.js
+!/pdf/workbench.css
+!/pdf/worker.js
+!/pdf/engine.b64
+!/pdf/pdf-licenses.txt

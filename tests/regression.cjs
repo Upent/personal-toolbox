@@ -32,5 +32,8 @@ for(const u of ['javascript:alert(1)','https://user:pass@example.com','https://e
 const dt='2026-12-09T00:00:00Z',report={schema:1,checkedAt:dt,entries:{a:{source:'https://example.com/',status:'changed',checkedAt:dt,review:true}},history:[]};
 assert.ok(p.cleanMonitor(report,[{id:'a',source:'https://example.com/'}]).entries.a.review);
 assert.equal(Object.keys(p.cleanMonitor(report,[{id:'a',source:'https://other.example/'}]).entries).length,0);
-for(const marker of ['SAMPLE / 模拟样本','example.invalid','NOT FOR VERIFICATION'])assert.ok(html.includes(marker));
+for(const marker of ['SAMPLE / 模拟计算实验','example.invalid','NOT FOR VERIFICATION'])assert.ok(html.includes(marker));
 console.log('Core regression checks passed. Browser integration and real QR decoding require separate tests.');
+
+
+require("./pdf-core.cjs");
