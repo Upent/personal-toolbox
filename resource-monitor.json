@@ -1,29 +1,29 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+  "checkedAt": "2026-12-29T04:39:11.523388+00:00",
   "entries": {
     "cf-static": {
       "source": "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "changed",
       "http": 200,
-      "digest": "2babce290332e4e45483024598ff5db26ab056d134baf5b28721dbb52a6220bf",
+      "digest": "f933e927e9e4df11bdc6b350b06c7f01a16c9bb1d66e21b515164d9d8fa26b71",
       "review": true,
-      "changedAt": "2026-12-22T03:56:43.988735+00:00"
+      "changedAt": "2026-12-29T04:39:11.523388+00:00"
     },
     "cf-worker": {
       "source": "https://developers.cloudflare.com/workers/platform/limits/",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "changed",
       "http": 200,
-      "digest": "47b534d08df04e685364d3a7d2ed3df860997295a01a8dd15e840aaed5cff6ab",
+      "digest": "52acdcc50ad330f3a18ce8861a86019c074f31d0968553a8931ce4fbe98cfbf8",
       "review": true,
-      "changedAt": "2026-12-22T03:56:43.988735+00:00"
+      "changedAt": "2026-12-29T04:39:11.523388+00:00"
     },
     "cf-r2": {
       "source": "https://developers.cloudflare.com/r2/pricing/",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
-      "status": "changed",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
+      "status": "unchanged",
       "http": 200,
       "digest": "647226f095d4f26a95671c4449c48520a2b33196d47dea1dd0f4b80ccc04e72c",
       "review": true,
@@ -31,17 +31,17 @@
     },
     "gcp-vm": {
       "source": "https://docs.cloud.google.com/free/docs/free-cloud-features",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "changed",
       "http": 200,
-      "digest": "37b8a5cf489edab5a732429b5a8780039da00eac91ca048526a1675b235e00ac",
+      "digest": "d62045618e43b8767cbf8d55ab1e33bda09b88178f0591f8104e0338e53f0b4a",
       "review": true,
-      "changedAt": "2026-12-22T03:56:43.988735+00:00"
+      "changedAt": "2026-12-29T04:39:11.523388+00:00"
     },
     "gcp-trial": {
       "source": "https://cloud.google.com/products/compute",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
-      "status": "baseline",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
+      "status": "unchanged",
       "http": 200,
       "digest": "79e68d08eb9eab6d31f51eb3bff9ee9c37530433799eeb912249308d4b292b91",
       "review": false,
@@ -49,16 +49,16 @@
     },
     "aws": {
       "source": "https://aws.amazon.com/free/",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "changed",
       "http": 200,
-      "digest": "54efd545e64ccd718cbff2099c30dc431594931f17ed21f8630478091208037b",
+      "digest": "47873a3a80292a804cae3699d8ad01d4f7885dbb36ca2fe7dbc51428af021429",
       "review": true,
-      "changedAt": "2026-12-22T03:56:43.988735+00:00"
+      "changedAt": "2026-12-29T04:39:11.523388+00:00"
     },
     "oci": {
       "source": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "unchanged",
       "http": 200,
       "digest": "f65fbd2a0a308d37c9e38ba5663557e73525692c33d3232c2acc14a84f4940ad",
@@ -67,8 +67,8 @@
     },
     "colab": {
       "source": "https://research.google.com/colaboratory/faq.html",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
-      "status": "changed",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
+      "status": "unchanged",
       "http": 200,
       "digest": "f3324c8839a645823556a7faf93387fec1fd8017c5bbfcf172b66d7c98b5254a",
       "review": true,
@@ -76,7 +76,7 @@
     },
     "kaggle": {
       "source": "https://www.kaggle.com/code",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "unchanged",
       "http": 200,
       "digest": "5ae213f8d8227727f07b3ba1c385e5594fb4405f60c98d4825efa0edf28080a7",
@@ -85,7 +85,7 @@
     },
     "gemini": {
       "source": "https://ai.google.dev/gemini-api/docs/pricing",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "unavailable",
       "http": 301,
       "digest": null,
@@ -94,7 +94,7 @@
     },
     "openrouter": {
       "source": "https://openrouter.ai/collections/free-models",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "too_large",
       "http": 200,
       "digest": null,
@@ -103,7 +103,7 @@
     },
     "groq": {
       "source": "https://console.groq.com/docs/rate-limits",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "unchanged",
       "http": 200,
       "digest": "7c634b29e8e63bc48b4db434976d6c03ed6527470db3f43ebb51ba6335a025a7",
@@ -112,8 +112,8 @@
     },
     "hf": {
       "source": "https://huggingface.co/docs/inference-providers/main/en/pricing",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
-      "status": "changed",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
+      "status": "unchanged",
       "http": 200,
       "digest": "eaf01374078646895458bbadcb5f16d4a6bc73204a74453a15d855e80c9eac30",
       "review": true,
@@ -121,7 +121,7 @@
     },
     "copilot": {
       "source": "https://docs.github.com/en/copilot/get-started/plans",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "too_large",
       "http": 200,
       "digest": null,
@@ -130,7 +130,7 @@
     },
     "codespaces": {
       "source": "https://docs.github.com/en/billing/reference/product-usage-included",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "unchanged",
       "http": 200,
       "digest": "67a2b781cb2f23e0eba56e533034aba13a7d996cccc61d40032742eded50ad31",
@@ -139,7 +139,7 @@
     },
     "actions": {
       "source": "https://docs.github.com/en/billing/reference/product-usage-included",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "unchanged",
       "http": 200,
       "digest": "67a2b781cb2f23e0eba56e533034aba13a7d996cccc61d40032742eded50ad31",
@@ -148,7 +148,7 @@
     },
     "ghpages": {
       "source": "https://pages.github.com/",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "unchanged",
       "http": 200,
       "digest": "46558d1b4846f1ce1b23adb371c839b451854c3193c6fcde19384e6253cdbcb6",
@@ -157,7 +157,7 @@
     },
     "vercel": {
       "source": "https://vercel.com/pricing",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "too_large",
       "http": 200,
       "digest": null,
@@ -166,8 +166,8 @@
     },
     "netlify": {
       "source": "https://www.netlify.com/pricing/",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
-      "status": "changed",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
+      "status": "unchanged",
       "http": 200,
       "digest": "49275fd5e81952e0e972b363a3f61eece3f61a67cf1dbc046afc60044b7164aa",
       "review": true,
@@ -175,7 +175,7 @@
     },
     "duckdns": {
       "source": "https://www.duckdns.org/",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "unchanged",
       "http": 200,
       "digest": "56240a2ceb230e225743220fa490f482636070cfec683486288f8fd17efc4df4",
@@ -184,16 +184,16 @@
     },
     "foss": {
       "source": "https://github.com/awesome-selfhosted/awesome-selfhosted",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "changed",
       "http": 200,
-      "digest": "05cfead0e1ab9524a517229101b611576293d2bf8216b126debfe21662d978de",
+      "digest": "86cfec0c1f784688111d4e7c74d31bace267348aab69560da8dae5c02ab7e779",
       "review": true,
-      "changedAt": "2026-12-22T03:56:43.988735+00:00"
+      "changedAt": "2026-12-29T04:39:11.523388+00:00"
     },
     "freefordev": {
       "source": "https://free-for.dev/",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "unchanged",
       "http": 200,
       "digest": "fe8aaaf4427b14cf747de3b73673fed8b1a22a135b245ebcc5620e3524160731",
@@ -202,30 +202,30 @@
     },
     "fmhy": {
       "source": "https://fmhy.net/",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "changed",
       "http": 200,
-      "digest": "6a3017eb1bf9f98553a33f8f86114dcdffcf1686d6a183ea1212f19b319e468f",
+      "digest": "3b0970ddc97b19211b39d6d25460d131c714d4d67a8c6b20c881970fdc15aa9e",
       "review": true,
-      "changedAt": "2026-12-22T03:56:43.988735+00:00"
+      "changedAt": "2026-12-29T04:39:11.523388+00:00"
     },
     "publicapis": {
       "source": "https://github.com/public-apis/public-apis",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "changed",
       "http": 200,
-      "digest": "bf73f0863ee48e110f79a6bee719f05e81e0608be69e77cd07ba073ee411c4c8",
+      "digest": "662b0249792a636b40ac16c7ddc338550e4e5d5248f85969b283eeb09ca8cf04",
       "review": true,
-      "changedAt": "2026-12-22T03:56:43.988735+00:00"
+      "changedAt": "2026-12-29T04:39:11.523388+00:00"
     },
     "agent": {
       "source": "https://github.com/topics/ai-agent",
-      "checkedAt": "2026-12-22T03:56:43.988735+00:00",
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
       "status": "changed",
       "http": 200,
-      "digest": "89bd7ffb2a1d83d85b9e6bec0926e1caf84e4cdcb7d636bca0b5caacfb870083",
+      "digest": "df199dbd3d9d7d90b64132f07055a70421bb7ff6934651f1a4deb450eb39621e",
       "review": true,
-      "changedAt": "2026-12-22T03:56:43.988735+00:00"
+      "changedAt": "2026-12-29T04:39:11.523388+00:00"
     }
   },
   "history": [
@@ -239,6 +239,12 @@
       "checkedAt": "2026-12-22T03:56:43.988735+00:00",
       "total": 25,
       "changed": 12,
+      "unavailable": 4
+    },
+    {
+      "checkedAt": "2026-12-29T04:39:11.523388+00:00",
+      "total": 25,
+      "changed": 8,
       "unavailable": 4
     }
   ]
