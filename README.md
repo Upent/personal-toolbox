@@ -1,4 +1,4 @@
-# personal-toolbox · V1.0 RC2.9
+# personal-toolbox · V1.0 RC3.0
 
 私人在线工具箱，使用原生 HTML/CSS/JavaScript，托管于 Cloudflare Workers 静态资源服务。
 当前为发布候选版；尚未完成端到端验收。
@@ -37,3 +37,11 @@ Core regression checks 工作流用于自动运行核心测试，不替代 Cloud
 - 单个 PDF 25 MiB，累计 80 MiB，最多 300 页。不支持加密或数字签名文档；不提供正文替换、OCR、脱敏保证；重建 PDF 可能丢失书签、交互表单和原元数据。
 - 引擎为 MIT 许可 pdf-lib 1.17.1 和其依赖，许可见 pdf/pdf-licenses.txt。若维护者需重建，安装精确依赖版本（见许可文件版本），运行 `node scripts/bundle-pdf-lib.cjs`，按照输出核对并更新 `pdf/app.js` 的 SHA-256 与长度校验。
 - 核心 PDF 测试由 `node tests/regression.cjs` 运行；可选浏览器验收 `node tests/pdf-browser.cjs`（Playwright 和可用 Chromium，按需设置 CHROMIUM_PATH）。发布后仍须通过 Cloudflare Access 登录单独验收。
+
+## PDF 进阶工作台 · RC3.0
+- 正文编辑：提取当前页/全篇文本、编辑并重新排版导出 PDF 或 TXT；不是原位无损替换。拉丁字符输出为可搜索文字，其他字符依赖系统字体并输出图像页。
+- 压缩：结构优化（不保证缩小）、JPEG 页面压缩（丢失原文本层、向量、链接与表单）；显示文件大小变化。
+- 图片互转：PDF 当前页或全篇导出 PNG/JPEG（多页 ZIP），多图生成 A4 或原比例 PDF。
+- OCR：Tesseract.js-core 7.0.0 WASM，内置英文 tessdata_fast，可导入本地 .traineddata / .traineddata.gz（如 chi_sim、jpn）。识别当前页或第一张图，输出 TXT 或编辑重排。
+- 完整离线 HTML 自带 PDF.js 5.6.205、OCR、英文模型及渲染资源，无网络请求；不保存文档。PDF ≤25 MiB、50 页；大页面降采样；数字签名与加密文档不支持。
+- 维护：安装上述精确依赖、准备英文模型并运行 scripts/build-pdf-advanced.cjs；核对 advanced.js 的 PACK_SHA/PACK_SIZE/PACK_PARTS。许可见 pdf/advanced-assets/licenses.txt。

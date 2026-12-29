@@ -37,3 +37,5 @@ console.log('Core regression checks passed. Browser integration and real QR deco
 
 
 require("./pdf-core.cjs");
+
+require("./pdf-advanced.cjs");

@@ -10,3 +10,12 @@
 !/pdf/worker.js
 !/pdf/engine.b64
 !/pdf/pdf-licenses.txt
+
+!/pdf-advanced.html
+!/pdf/advanced.css
+!/pdf/advanced.js
+!/pdf/advanced-assets/
+/pdf/advanced-assets/*
+!/pdf/advanced-assets/pack-*.b64
+!/pdf/advanced-assets/manifest.json
+!/pdf/advanced-assets/licenses.txt
