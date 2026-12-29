@@ -1,0 +1,16 @@
+:root{--blue:#4e55da}
+header{background:var(--panel);color:var(--ink);padding:18px 16px;border-bottom:1px solid var(--line)}
+.header-inner{max-width:1168px;gap:16px}
+.header-inner a,.header-inner p{color:var(--muted);font-size:14px;text-decoration:none}
+.header-inner a:hover{color:var(--blue)}
+.header-inner h1{font-size:21px}
+.header-inner p{margin-top:2px}
+.chip{border-color:var(--line)}
+main{max-width:1200px;padding:16px}
+nav.pdf-nav{display:flex;gap:6px;margin:0 0 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;flex-wrap:wrap}
+.pdf-nav a,.pdf-nav button,.pdf-nav span{flex:1 1 110px;font:600 14px/1.5 system-ui,sans-serif;text-align:center;color:var(--muted);background:transparent;white-space:nowrap;padding:10px;border:0;border-radius:9px;text-decoration:none}
+.pdf-nav a:hover,.pdf-nav button:hover{color:var(--blue);background:#8588fc1a}
+.pdf-nav .active,.pdf-nav .active:hover{background:var(--blue);color:white}
+[data-offline=true] .pdf-nav .online-only,[data-offline=true] nav.basic{display:none}
+@media(prefers-color-scheme:dark){:root{--blue:#a8b4ff}.pdf-nav .active,.pdf-nav .active:hover{color:#17213a}}
+@media(max-width:680px){.header-inner{gap:10px}.header-inner p{display:none}.chip{font-size:12px}.pdf-nav a,.pdf-nav button,.pdf-nav span{flex-basis:27%;padding:9px 3px;font-size:13px}main{padding:10px}}
