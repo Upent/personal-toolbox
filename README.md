@@ -1,4 +1,4 @@
-# personal-toolbox · V1.0 RC3.0
+# personal-toolbox · V1.0 RC3.1
 
 私人在线工具箱，使用原生 HTML/CSS/JavaScript，托管于 Cloudflare Workers 静态资源服务。
 当前为发布候选版；尚未完成端到端验收。
@@ -45,3 +45,9 @@ Core regression checks 工作流用于自动运行核心测试，不替代 Cloud
 - OCR：Tesseract.js-core 7.0.0 WASM，内置英文 tessdata_fast，可导入本地 .traineddata / .traineddata.gz（如 chi_sim、jpn）。识别当前页或第一张图，输出 TXT 或编辑重排。
 - 完整离线 HTML 自带 PDF.js 5.6.205、OCR、英文模型及渲染资源，无网络请求；不保存文档。PDF ≤25 MiB、50 页；大页面降采样；数字签名与加密文档不支持。
 - 维护：安装上述精确依赖、准备英文模型并运行 scripts/build-pdf-advanced.cjs；核对 advanced.js 的 PACK_SHA/PACK_SIZE/PACK_PARTS。许可见 pdf/advanced-assets/licenses.txt。
+
+## RC3.1：原版式修订与三语 OCR
+- 原版式修订：点击预览定位，新增、选择、调整、删除带 REVISION 标记的文字。输出保留原文字层、原页面与图像，添加透明修订图层；不进行隐藏原文字、无痕替换或数字签名修改。正文重排仍用于制作新文本稿。
+- OCR 内置简体中文、日文和英文，支持中英及日英混合；所有模型在工具初始化时本地加载并校验 SHA-256，单页识别不请求网络。完整离线 HTML 含所有模型。
+- 新模型来自 tesseract-ocr/tessdata_fast（Apache-2.0）；上游 Git blob 和本地摘要记录于 pdf/advanced-assets/languages.json。重建需准备相应官方模型并设置 CHI_SIM_TRAINEDDATA/JPN_TRAINEDDATA，运行 scripts/build-pdf-languages.cjs。
+- CJK 修订图层依赖本机字形；输出为图片修订层，原始正文仍可搜索。旋转页使用 PDF.js 视口坐标转换。

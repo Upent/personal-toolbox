@@ -19,3 +19,7 @@
 !/pdf/advanced-assets/pack-*.b64
 !/pdf/advanced-assets/manifest.json
 !/pdf/advanced-assets/licenses.txt
+
+!/pdf/advanced-assets/chi_sim-*.b64
+!/pdf/advanced-assets/jpn-*.b64
+!/pdf/advanced-assets/languages.json
